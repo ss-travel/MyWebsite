@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>SS Travel | Shreeya & Shreyanshi Travel</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+body{
+font-family:Arial;
+background:#f5f5f5;
+}
+
+.hero{
+background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),url("https://images.unsplash.com/photo-1501785888041-af3ef285b470");
+background-size:cover;
+background-position:center;
+color:white;
+padding:110px 20px;
+text-align:center;
+}
+
+.section{
+padding:60px 20px;
+}
+
+.btn-esewa{
+background:#60bb46;
+color:white;
+font-weight:bold;
+}
+
+.footer{
+background:#111;
+color:white;
+padding:20px;
+text-align:center;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-light bg-white shadow-sm">
+
+<div class="container">
+
+<span class="navbar-brand fw-bold">
+SS Travel
+</span>
+
+<div>
+<button class="btn btn-sm btn-outline-success" onclick="setLang('en')">English</button>
+<button class="btn btn-sm btn-outline-success" onclick="setLang('np')">नेपाली</button>
+</div>
+
+</div>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div id="hero-en">
+
+<h1>Shreeya & Shreyanshi Travel</h1>
+<p>Nepalganj – Surkhet Travel Service</p>
+
+</div>
+
+<div id="hero-np" style="display:none">
+
+<h1>श्रेया र श्रेयांशी ट्राभल</h1>
+<p>नेपालगन्ज – सुर्खेत यात्रा सेवा</p>
+
+</div>
+
+</section>
+
+<!-- ROUTE -->
+
+<section class="section container text-center">
+
+<h2>Route</h2>
+
+<p class="fs-5">
+Nepalganj → Kohalpur → Chisapani → Chhinchu → Surkhet
+</p>
+
+</section>
+
+<!-- PRICE TABLE -->
+
+<section class="section bg-light">
+
+<div class="container">
+
+<h3 class="text-center mb-4">Ticket Price</h3>
+
+<table class="table table-bordered text-center">
+
+<tr>
+<th>Route</th>
+<th>Price</th>
+</tr>
+
+<tr>
+<td>Nepalganj ↔ Surkhet</td>
+<td>NPR 500</td>
+</tr>
+
+<tr>
+<td>Nepalganj ↔ Chhinchu</td>
+<td>NPR 450</td>
+</tr>
+
+<tr>
+<td>Kohalpur ↔ Surkhet</td>
+<td>NPR 450</td>
+</tr>
+
+<tr>
+<td>Kohalpur ↔ Chhinchu</td>
+<td>NPR 400</td>
+</tr>
+
+<tr>
+<td>Chisapani ↔ Surkhet</td>
+<td>NPR 430</td>
+</tr>
+
+<tr>
+<td>Chisapani ↔ Chhinchu</td>
+<td>NPR 380</td>
+</tr>
+
+</table>
+
+</div>
+
+</section>
+
+<!-- BOOKING -->
+
+<section class="section container">
+
+<div class="text-center mb-4">
+
+<h2>Passenger Booking</h2>
+<p>Book your seat using mobile number</p>
+
+</div>
+
+<div class="card shadow p-4">
+
+<form>
+
+<div class="mb-3">
+<label>Passenger Name</label>
+<input type="text" class="form-control" required>
+</div>
+
+<div class="mb-3">
+<label>Mobile Number</label>
+<input type="tel" class="form-control" required>
+</div>
+
+<div class="mb-3">
+<label>Travel Date (Optional)</label>
+<input type="date" class="form-control">
+</div>
+
+<div class="mb-3">
+<label>Pickup Point</label>
+
+<select class="form-control">
+
+<option>Nepalganj</option>
+<option>Kohalpur</option>
+<option>Chisapani</option>
+<option>Chhinchu</option>
+<option>Surkhet</option>
+
+</select>
+
+</div>
+
+<div class="mb-3">
+<label>Drop Point</label>
+
+<select class="form-control">
+
+<option>Surkhet</option>
+<option>Chhinchu</option>
+<option>Chisapani</option>
+<option>Kohalpur</option>
+<option>Nepalganj</option>
+
+</select>
+
+</div>
+
+<button type="button" onclick="sendOTP()" class="btn btn-primary w-100">
+Send OTP
+</button>
+
+<div id="otpBox" style="display:none">
+
+<div class="mt-3">
+<label>Enter OTP</label>
+<input type="text" id="otp" class="form-control">
+</div>
+
+<button type="button" onclick="verifyOTP()" class="btn btn-success w-100 mt-3">
+Verify Booking
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</section>
+
+<!-- PAYMENT -->
+
+<section class="section text-center">
+
+<div id="paymentBox" style="display:none">
+
+<h2>Payment via E-Sewa</h2>
+
+<p>Please transfer payment using E-Sewa</p>
+
+<a href="https://esewa.com.np" class="btn btn-esewa btn-lg">
+Pay with E-Sewa
+</a>
+
+<p class="mt-3">
+E-Sewa ID: <strong>9814576767</strong>
+</p>
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="section bg-light">
+
+<div class="container text-center">
+
+<h3>Contact</h3>
+
+<p><strong>Lal Bahadur Adhikari</strong></p>
+
+<p>Kohalpur-12, Chappargauri, Banke, Nepal</p>
+
+<p>📞 +977-9814576767</p>
+
+<p>✉ ssac.2026@gmail.com</p>
+
+</div>
+
+</section>
+
+<footer class="footer">
+
+<p>© 2026 SS Travel – Shreeya & Shreyanshi Travel</p>
+
+<p>Nepalganj • Kohalpur • Chisapani • Chhinchu • Surkhet</p>
+
+</footer>
+
+<script>
+
+let generatedOTP="";
+
+function sendOTP(){
+
+generatedOTP=Math.floor(1000+Math.random()*9000);
+
+alert("Demo OTP: "+generatedOTP);
+
+document.getElementById("otpBox").style.display="block";
+
+}
+
+function verifyOTP(){
+
+let userOTP=document.getElementById("otp").value;
+
+if(userOTP==generatedOTP){
+
+alert("Booking Confirmed");
+
+document.getElementById("paymentBox").style.display="block";
+
+}
+
+else{
+
+alert("Invalid OTP");
+
+}
+
+}
+
+function setLang(lang){
+
+const en=document.querySelectorAll('[id$="-en"]')
+const np=document.querySelectorAll('[id$="-np"]')
+
+if(lang=="np"){
+
+en.forEach(e=>e.style.display="none")
+np.forEach(e=>e.style.display="block")
+
+}
+
+else{
+
+en.forEach(e=>e.style.display="block")
+np.forEach(e=>e.style.display="none")
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
